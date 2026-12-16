@@ -21,7 +21,6 @@ fi
 # Read config
 MODE=$(grep -o '"mode"[[:space:]]*:[[:space:]]*"[^"]*"' "$CONFIG_FILE" | cut -d'"' -f4)
 DOCKER_PULL_STATUS=$(grep -o '"docker_pull_status"[[:space:]]*:[[:space:]]*"[^"]*"' "$CONFIG_FILE" | cut -d'"' -f4)
-LOCAL_TOOLS=$(grep -o '"local_tools"[[:space:]]*:[[:space:]]*[^,}]*' "$CONFIG_FILE" | cut -d':' -f2 | tr -d ' ')
 
 # Check if tools are available
 if [[ "$MODE" == "docker" ]]; then
