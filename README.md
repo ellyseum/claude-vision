@@ -1,17 +1,10 @@
-<p align="center">
-  <img src="assets/logo.png" alt="claude-vision logo" width="100">
-</p>
+# claude-vision
 
-<h1 align="center">claude-vision</h1>
+[![docker](https://github.com/ellyseum/claude-vision/actions/workflows/docker.yml/badge.svg)](https://github.com/ellyseum/claude-vision/actions/workflows/docker.yml)
+[![quality](https://github.com/ellyseum/claude-vision/actions/workflows/quality.yml/badge.svg)](https://github.com/ellyseum/claude-vision/actions/workflows/quality.yml)
+[![License: MIT](https://img.shields.io/github/license/ellyseum/claude-vision)](LICENSE)
 
-<p align="center">
-  <a href="https://github.com/ellyseum/claude-vision"><img src="https://img.shields.io/badge/Claude_Code-Plugin-blueviolet" alt="Claude Code Plugin"></a>
-  <a href="https://github.com/ellyseum/claude-vision/pkgs/container/claude-vision"><img src="https://img.shields.io/badge/docker-ghcr.io-blue" alt="Docker"></a>
-  <a href="#platform-support"><img src="https://img.shields.io/badge/platform-WSL%20|%20macOS%20|%20Linux-lightgrey" alt="Platform"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"></a>
-</p>
-
-Visual context skills for Claude Code. Gives Claude the ability to see your clipboard, screenshots, and videos.
+A Claude Code plugin that adds `/clipboard`, `/screenshot` and `/video` skills so Claude can read your clipboard, find your latest screenshot, and analyze YouTube or local videos by extracting frames and captions in a Docker container.
 
 ## Why This Exists
 
@@ -199,13 +192,20 @@ Config file: `~/.claude/claude-vision/config.json`
 ```
 claude-vision/
 ├── .claude-plugin/           # Plugin metadata
+├── .github/workflows/        # docker.yml (image build), quality.yml
+├── agents/
+│   └── video-analyzer.md     # Video analysis subagent
+├── assets/
+│   └── logo.png
 ├── Dockerfile                # Full image (ffmpeg, yt-dlp, whisper)
 ├── Dockerfile.lite           # Lite image (ffmpeg, yt-dlp only)
+├── LICENSE
 ├── README.md
+├── SECURITY.md
 ├── bin/
 │   └── cv-run                # Docker/local command router
-├── hooks/
-│   └── session-start.sh
+├── hooks/                    # session-start.sh, vision-hook.sh, hooks.json
+├── scripts/                  # clipboard, screenshot and video helpers
 └── skills/
     ├── clipboard/
     ├── screenshot/
@@ -263,4 +263,6 @@ brew install pngpaste
 
 ## License
 
-MIT
+MIT, see [LICENSE](LICENSE).
+
+By [Ellyseum](https://github.com/ellyseum). This repository does not accept outside contributions; issues are welcome.
