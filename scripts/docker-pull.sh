@@ -10,7 +10,7 @@ LOG_FILE="$PLUGIN_ROOT/docker-pull.log"
 IMAGE="ghcr.io/ellyseum/claude-vision:lite"
 
 # Clear old log
-> "$LOG_FILE"
+: > "$LOG_FILE"
 
 # Run docker pull and capture output
 docker pull "$IMAGE" 2>&1 | while IFS= read -r line; do
